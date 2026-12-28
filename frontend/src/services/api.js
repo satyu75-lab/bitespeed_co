@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-const DEFAULT_RAILWAY_URL = 'https://bitespeedco.up.railway.app';
+const DEFAULT_RAILWAY_URL = 'https://bitespeedco-production.up.railway.app';
 let savedUrl = localStorage.getItem('bitespeed_server_url');
-if (savedUrl === 'https://nondefensible-helminthological-tennie.ngrok-free.dev') {
+if (savedUrl === 'https://nondefensible-helminthological-tennie.ngrok-free.dev' || savedUrl === 'https://bitespeedco.up.railway.app') {
     savedUrl = null;
     localStorage.removeItem('bitespeed_server_url');
 }
