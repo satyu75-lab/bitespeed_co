@@ -492,23 +492,23 @@ const BookingInterface = ({ onLogout, username }) => {
                   <button className="cn-button cn-button-secondary flex-1" onClick={() => setDate(todayStr)} type="button">Today</button>
                   <button className="cn-button cn-button-secondary flex-1" onClick={() => setDate(tomorrowStr)} type="button">Tomorrow</button>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="min-w-0">
                     <label className="form-label" htmlFor="order-date">Date</label>
                     <input
                       id="order-date"
-                      className="form-input"
+                      className="form-input min-w-0 w-full"
                       type="date"
                       min={todayStr}
                       value={date}
                       onChange={(event) => setDate(event.target.value)}
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label className="form-label" htmlFor="order-time">Time</label>
                     <input
                       id="order-time"
-                      className="form-input"
+                      className="form-input min-w-0 w-full"
                       type="time"
                       min="08:00"
                       max="18:00"
@@ -629,15 +629,15 @@ const BookingInterface = ({ onLogout, username }) => {
       )}
 
       {activeMobileView === 'orders' && (
-        <main className="mx-auto max-w-2xl pt-24 pb-32 px-4 animate-in fade-in duration-500 relative z-10">
-          <div className="glass-card p-5 sm:p-6 border-t-4 border-[var(--primary)] shadow-2xl rounded-[32px]">
-            <div className="flex items-center justify-between gap-3 mb-6">
-              <h2 className="font-['Righteous'] text-2xl sm:text-3xl text-[var(--on-surface)] flex items-center gap-3">
-                <History size={26} className="text-[var(--primary)]" />
-                Order History
+        <main className="app-shell max-w-md mx-auto animate-in fade-in duration-500 relative z-10">
+          <div className="glass-card p-4 sm:p-6 border-t-4 border-[var(--primary)] shadow-2xl rounded-[28px] sm:rounded-[32px]">
+            <div className="flex items-center justify-between gap-2 mb-5">
+              <h2 className="font-['Righteous'] text-xl sm:text-2xl text-[var(--on-surface)] flex items-center gap-2.5 min-w-0">
+                <History size={22} className="text-[var(--primary)] shrink-0" />
+                <span className="truncate">Order History</span>
               </h2>
-              <button className="cn-button cn-button-secondary" onClick={() => fetchHistory(false)} type="button">
-                <RefreshCw size={15} />
+              <button className="cn-button cn-button-secondary text-xs px-3 py-2 min-h-[38px] shrink-0" onClick={() => fetchHistory(false)} type="button">
+                <RefreshCw size={14} />
                 Refresh
               </button>
             </div>
@@ -698,47 +698,39 @@ const BookingInterface = ({ onLogout, username }) => {
                         </div>
                       </div>
 
-                      <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
-                        <table className="w-full text-left text-xs sm:text-sm">
-                          <thead className="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
-                            <tr>
-                              <th className="px-3 py-2 font-bold">Item</th>
-                              <th className="px-3 py-2 font-bold text-center">Qty</th>
-                              <th className="px-3 py-2 font-bold text-right">Amount</th>
-                              <th className="px-3 py-2 font-bold text-right">Status</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-slate-100">
-                            {group.items.map((itemRow, idx) => (
-                              <tr key={`${group.key}_${itemRow.item}_${idx}`}>
-                                <td className="px-3 py-2.5 font-semibold text-slate-800 capitalize">
-                                  <div>{itemRow.item}</div>
-                                  {itemRow.notes ? (
-                                    <div className="text-[11px] font-normal italic text-slate-500 mt-0.5">Note: {itemRow.notes}</div>
-                                  ) : null}
-                                </td>
-                                <td className="px-3 py-2.5 text-center font-bold text-slate-700">{itemRow.quantity}</td>
-                                <td className="px-3 py-2.5 text-right font-semibold text-slate-700">{money(itemRow.lineTotal)}</td>
-                                <td className="px-3 py-2.5 text-right">
+                      <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
+                        <div className="divide-y divide-slate-100">
+                          {group.items.map((itemRow, idx) => (
+                            <div key={`${group.key}_${itemRow.item}_${idx}`} className="px-3.5 py-3">
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2 min-w-0 flex-1">
+                                  <span className="font-bold text-sm text-slate-800 capitalize truncate">{itemRow.item}</span>
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 shrink-0">
+                                    &times;{itemRow.quantity}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <span className="text-xs sm:text-sm font-bold text-slate-800 tabular-nums">{money(itemRow.lineTotal)}</span>
                                   <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${statusBadgeColor(itemRow.status)}`}>
                                     {itemRow.status}
                                   </span>
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                          <tfoot className="bg-slate-50/80 border-t border-slate-200 text-xs font-bold text-slate-800">
-                            <tr>
-                              <td className="px-3 py-2">
-                                Total ({group.totalQuantity} qty)
-                                {group.discount > 0 ? <span className="ml-2 text-[11px] text-emerald-700">(-{money(group.discount)} prebook)</span> : null}
-                              </td>
-                              <td className="px-3 py-2 text-center">{group.totalQuantity}</td>
-                              <td className="px-3 py-2 text-right text-[var(--primary)]">{money(group.totalAmount)}</td>
-                              <td className="px-3 py-2" />
-                            </tr>
-                          </tfoot>
-                        </table>
+                                </div>
+                              </div>
+                              {itemRow.notes ? (
+                                <div className="mt-2 rounded-xl bg-amber-50/70 border border-amber-200/60 px-2.5 py-1.5 text-xs text-slate-600 break-words leading-relaxed">
+                                  <span className="font-semibold text-slate-700">Note:</span> {itemRow.notes}
+                                </div>
+                              ) : null}
+                            </div>
+                          ))}
+                        </div>
+                        <div className="bg-slate-50/90 border-t border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-800">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span>Total ({group.totalQuantity} qty)</span>
+                            {group.discount > 0 ? <span className="text-[11px] text-emerald-700">(-{money(group.discount)} prebook)</span> : null}
+                          </div>
+                          <span className="text-sm font-extrabold text-[var(--primary)] tabular-nums">{money(group.totalAmount)}</span>
+                        </div>
                       </div>
 
                       <div className="mt-3 pt-3 border-t border-slate-200/70">
@@ -794,10 +786,10 @@ const BookingInterface = ({ onLogout, username }) => {
                                 ))}
                               </div>
                             </div>
-                            <div className="flex gap-2">
+                            <div className="flex flex-col sm:flex-row gap-2">
                               <input
                                 type="text"
-                                className="form-input text-xs py-2"
+                                className="form-input min-w-0 flex-1 text-xs py-2"
                                 placeholder="How was the food & prep time? (optional)"
                                 value={draft.comment}
                                 onChange={(e) => setOrderRatingDrafts((prev) => ({
@@ -805,23 +797,25 @@ const BookingInterface = ({ onLogout, username }) => {
                                   [group.key]: { ...draft, comment: e.target.value },
                                 }))}
                               />
-                              <button
-                                type="button"
-                                disabled={savingOrderKey === group.key}
-                                onClick={() => handleSaveOrderFeedback(group)}
-                                className="cn-button cn-button-primary text-xs px-3 py-2 shrink-0"
-                              >
-                                {savingOrderKey === group.key ? 'Saving...' : 'Rate'}
-                              </button>
-                              {group.order_rating && (
+                              <div className="flex gap-2 shrink-0 justify-end">
                                 <button
                                   type="button"
-                                  onClick={() => setEditingOrderKey(null)}
-                                  className="cn-button cn-button-secondary text-xs px-2.5 py-2 shrink-0"
+                                  disabled={savingOrderKey === group.key}
+                                  onClick={() => handleSaveOrderFeedback(group)}
+                                  className="cn-button cn-button-primary text-xs px-4 py-2 min-h-[38px] shrink-0"
                                 >
-                                  Cancel
+                                  {savingOrderKey === group.key ? 'Saving...' : 'Rate'}
                                 </button>
-                              )}
+                                {group.order_rating && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingOrderKey(null)}
+                                    className="cn-button cn-button-secondary text-xs px-3 py-2 min-h-[38px] shrink-0"
+                                  >
+                                    Cancel
+                                  </button>
+                                )}
+                              </div>
                             </div>
                           </div>
                         )}
@@ -836,8 +830,8 @@ const BookingInterface = ({ onLogout, username }) => {
       )}
 
       {activeMobileView === 'feedback' && (
-        <main className="mx-auto max-w-2xl pt-24 pb-32 px-4 animate-in fade-in duration-500 relative z-10 space-y-6">
-          <div className="glass-card p-6 border-t-4 border-[var(--primary)] shadow-2xl rounded-[32px]">
+        <main className="app-shell max-w-md mx-auto animate-in fade-in duration-500 relative z-10 space-y-6">
+          <div className="glass-card p-5 sm:p-6 border-t-4 border-[var(--primary)] shadow-2xl rounded-[28px] sm:rounded-[32px]">
             <h2 className="font-['Righteous'] text-2xl sm:text-3xl mb-2 text-[var(--on-surface)] flex items-center gap-3">
               <MessageSquare size={26} className="text-[var(--primary)]" />
               Rate Entire System
@@ -1048,10 +1042,10 @@ const MenuRow = ({ item, quantity, onQuantity, onSetQuantity, index }) => (
 const InstructionCard = ({ inst, index, quantities, setInstructions }) => {
   const selectedIds = Object.keys(quantities).filter((id) => quantities[id] > 0);
   return (
-    <div className="rounded-3xl border border-white/70 bg-white/55 p-4">
-      <div className="mb-3 flex gap-2">
+    <div className="rounded-3xl border border-white/70 bg-white/55 p-3.5 sm:p-4">
+      <div className="mb-3 flex items-center gap-2">
         <input
-          className="form-input"
+          className="form-input min-w-0 flex-1 text-sm"
           type="text"
           placeholder="Extra spicy, no onion..."
           value={inst.text}
@@ -1060,7 +1054,7 @@ const InstructionCard = ({ inst, index, quantities, setInstructions }) => {
           }}
         />
         <button
-          className="cn-button cn-button-danger cn-icon-button"
+          className="cn-button cn-button-danger cn-icon-button shrink-0"
           onClick={() => setInstructions((prev) => prev.filter((_, idx) => idx !== index))}
           type="button"
           aria-label="Remove instruction"
@@ -1068,14 +1062,18 @@ const InstructionCard = ({ inst, index, quantities, setInstructions }) => {
           <X size={16} />
         </button>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {selectedIds.map((id) => {
           const item = MENU_ITEMS.find((entry) => entry.id === id);
           const active = inst.items.includes(id);
           return (
             <button
               key={id}
-              className={`cn-button ${active ? 'cn-button-primary' : 'cn-button-secondary'}`}
+              className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all active:scale-95 ${
+                active
+                  ? 'bg-[var(--primary)] text-white border-[var(--primary)] shadow-sm'
+                  : 'bg-white/80 text-slate-700 border-slate-200 hover:bg-white'
+              }`}
               onClick={() => {
                 setInstructions((prev) => prev.map((entry, idx) => {
                   if (idx !== index) return entry;
