@@ -363,3 +363,40 @@ export const getAdminFeedback = async () => {
         throw error.response?.data || { error: 'Failed to fetch feedbacks' };
     }
 };
+
+export const getCalendarEvents = async (date = '') => {
+    try {
+        const url = date ? `${BASE_URL}/calendar/events?date=${encodeURIComponent(date)}` : `${BASE_URL}/calendar/events`;
+        const response = await axios.get(url);
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { error: 'Failed to fetch calendar events' };
+    }
+};
+
+export const addCalendarEvent = async (eventData) => {
+    try {
+        const response = await axios.post(`${BASE_URL}/calendar/events`, eventData);
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { error: 'Failed to add calendar event' };
+    }
+};
+
+export const deleteCalendarEvent = async (id) => {
+    try {
+        const response = await axios.delete(`${BASE_URL}/calendar/events/${id}`);
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { error: 'Failed to delete calendar event' };
+    }
+};
+
+export const syncCalendarContext = async (date = '') => {
+    try {
+        const response = await axios.post(`${BASE_URL}/calendar/sync_context`, date ? { date } : {});
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { error: 'Failed to sync calendar context' };
+    }
+};

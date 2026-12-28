@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   BarChart3,
+  Calendar,
   Check,
   Database,
   LogOut,
@@ -16,6 +17,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import CalendarView from './CalendarView';
 import EnvironmentSettings from './EnvironmentSettings';
 import FeedbackTab from './FeedbackTab';
 import {
@@ -172,6 +174,7 @@ const AdminDashboard = ({ onLogout }) => {
           />
         )}
         {activeTab === 'intelligence' && <MenuIntelligence />}
+        {activeTab === 'calendar' && <CalendarView />}
         {activeTab === 'feedback' && <FeedbackTab />}
         {activeTab === 'settings' && <EnvironmentSettings />}
       </main>
@@ -181,6 +184,7 @@ const AdminDashboard = ({ onLogout }) => {
         <button className={activeTab === 'intelligence' ? 'active' : ''} onClick={() => setActiveTab('intelligence')} type="button"><BarChart3 className="mx-auto mb-1" size={18} />Intel</button>
         <button className={activeTab === 'orders' ? 'active' : ''} onClick={() => setActiveTab('orders')} type="button"><Database className="mx-auto mb-1" size={18} />Data</button>
         <button className={activeTab === 'users' ? 'active' : ''} onClick={() => setActiveTab('users')} type="button"><Users className="mx-auto mb-1" size={18} />Users</button>
+        <button className={activeTab === 'calendar' ? 'active' : ''} onClick={() => setActiveTab('calendar')} type="button"><Calendar className="mx-auto mb-1" size={18} />Calendar</button>
         <button className={activeTab === 'feedback' ? 'active' : ''} onClick={() => setActiveTab('feedback')} type="button"><MessageSquare className="mx-auto mb-1" size={18} />Feedback</button>
         <button className={activeTab === 'settings' ? 'active' : ''} onClick={() => setActiveTab('settings')} type="button"><Shield className="mx-auto mb-1" size={18} />Settings</button>
       </nav>
@@ -204,6 +208,7 @@ const Header = ({ activeTab, setActiveTab, onLogout }) => (
           ['intelligence', 'Intelligence', BarChart3],
           ['orders', 'Data', Database],
           ['users', 'Users', Users],
+          ['calendar', 'Calendar', Calendar],
           ['feedback', 'Feedback', MessageSquare],
           ['settings', 'Settings', Shield],
         ].map(([id, label, Icon]) => (

@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { BarChart3, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, LogOut, MessageSquare, RefreshCw, Settings, Clock, ShoppingCart } from 'lucide-react';
+import { BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, LogOut, MessageSquare, RefreshCw, Settings, Clock, ShoppingCart } from 'lucide-react';
 import iconImg from '../../assets/icon.png';
 
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { getDemand, getTodayOrders, updateOrderStatus, getDemandByDate, getIngredientsForecast, subscribeToModelUpdates, retrainModel, getModelStatus } from '../services/api';
+import CalendarView from './CalendarView';
 import EnvironmentSettings from './EnvironmentSettings';
 import FeedbackTab from './FeedbackTab';
 
@@ -246,6 +247,7 @@ const Dashboard = ({ onLogout }) => {
         {activeTab === 'ingredients' && (
           <IngredientsView initialIngredients={ingredients} onRefresh={fetchData} />
         )}
+        {activeTab === 'calendar' && <CalendarView />}
         {activeTab === 'feedback' && <FeedbackTab />}
       </main>
 
@@ -261,6 +263,10 @@ const Dashboard = ({ onLogout }) => {
         <button className={activeTab === 'ingredients' ? 'active' : ''} onClick={() => setActiveTab('ingredients')} type="button">
           <ShoppingCart className="mx-auto mb-1" size={18} />
           Ingredients
+        </button>
+        <button className={activeTab === 'calendar' ? 'active' : ''} onClick={() => setActiveTab('calendar')} type="button">
+          <Calendar className="mx-auto mb-1" size={18} />
+          Calendar
         </button>
         <button className={activeTab === 'feedback' ? 'active' : ''} onClick={() => setActiveTab('feedback')} type="button">
           <MessageSquare className="mx-auto mb-1" size={18} />
@@ -290,6 +296,7 @@ const Header = ({ activeTab, setActiveTab, onLogout }) => (
           ['orders', 'Orders', ClipboardList],
           ['demand', 'Demand', BarChart3],
           ['ingredients', 'Ingredients', ShoppingCart],
+          ['calendar', 'Calendar', Calendar],
           ['feedback', 'Feedback', MessageSquare],
           ['settings', 'Settings', Settings],
         ].map(([id, label, Icon]) => (

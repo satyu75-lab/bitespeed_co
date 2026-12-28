@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { CloudSun, MapPin, RefreshCw, Save } from 'lucide-react';
-import { getAdminSettings, updateAdminSettings } from '../services/api';
+import { Calendar, CloudSun, MapPin, RefreshCw, Save } from 'lucide-react';
+import { getAdminSettings, syncCalendarContext, updateAdminSettings } from '../services/api';
 
 const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
 
@@ -156,6 +156,22 @@ const EnvironmentSettings = () => {
     }
   };
 
+  const handleSyncFromCalendar = async () => {
+    setSaving(true);
+    setMessage('');
+    try {
+      const res = await syncCalendarContext();
+      if (res?.settings) {
+        setSettings((prev) => ({ ...prev, ...res.settings }));
+      }
+      setMessage(res?.message || 'Synced Holiday/Bridge/Exam flags from Academic Calendar.');
+    } catch {
+      setMessage('Could not sync from Academic Calendar.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleChange = (event) => {
     const { name, value, type } = event.target;
     setSettings((prev) => ({
@@ -256,6 +272,15 @@ const EnvironmentSettings = () => {
               Switch to Manual
             </button>
           )}
+          <button
+            className="cn-button cn-button-secondary"
+            onClick={handleSyncFromCalendar}
+            disabled={saving}
+            type="button"
+          >
+            <Calendar size={16} />
+            Fetch from Calendar
+          </button>
         </div>
       </div>
 

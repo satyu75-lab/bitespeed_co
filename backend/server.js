@@ -488,6 +488,189 @@ app.get('/api/admin/feedback', async (req, res) => {
     }
 });
 
+const SEEDED_CALENDAR_EVENTS = [
+    // RVCE III Semester B.E. Academic Calendar (2026-2027 Odd Semester)
+    { title: 'Commencement of III Semester', start_date: '2026-09-07', end_date: '2026-09-07', category: 'academic', remarks: 'Beginning of the Semester' },
+    { title: 'Registration for the Odd Semester', start_date: '2026-09-07', end_date: '2026-09-09', category: 'academic', remarks: 'Online mode' },
+    { title: 'Experiential Learning Evaluation (Phase-I)', start_date: '2026-09-07', end_date: '2026-09-12', category: 'academic', remarks: 'Phase-I' },
+    { title: 'Gandhi Jayanti', start_date: '2026-10-02', end_date: '2026-10-02', category: 'holiday', remarks: 'General Public Holiday' },
+    { title: 'Last date for dropping of the course', start_date: '2026-10-08', end_date: '2026-10-08', category: 'academic', remarks: 'Course drop deadline' },
+    { title: 'Test - I and Quiz-I (CIE-I Offline)', start_date: '2026-10-09', end_date: '2026-10-13', category: 'exam', remarks: 'CIE-I (Offline)' },
+    { title: 'Faculty appraisal by students (Round-I)', start_date: '2026-10-14', end_date: '2026-10-15', category: 'academic', remarks: 'Round-I' },
+    { title: 'Experiential Learning Evaluation (Phase II)', start_date: '2026-10-14', end_date: '2026-10-15', category: 'academic', remarks: 'Phase II' },
+    { title: 'Skill Development Training Session', start_date: '2026-10-19', end_date: '2026-10-24', category: 'academic', remarks: '5 Days' },
+    { title: 'Remedial classes for students (After CIE-I)', start_date: '2026-10-19', end_date: '2026-10-31', category: 'academic', remarks: 'After CIE-I' },
+    { title: 'Review of student performance & Progress Report - I', start_date: '2026-10-23', end_date: '2026-10-28', category: 'academic', remarks: 'CIE-I Progress Report' },
+    { title: 'Parent Teacher Meeting (PTM)', start_date: '2026-10-31', end_date: '2026-10-31', category: 'academic', remarks: 'Respective Departments organize PTM' },
+    { title: 'Kannada Rajyotsava', start_date: '2026-11-01', end_date: '2026-11-01', category: 'holiday', remarks: 'State Public Holiday' },
+    { title: 'Test-II and Quiz-II (CIE-II Offline)', start_date: '2026-11-16', end_date: '2026-11-18', category: 'exam', remarks: 'CIE-II (Offline)' },
+    { title: 'Remedial classes for students (After CIE-II)', start_date: '2026-11-23', end_date: '2026-12-04', category: 'academic', remarks: 'After CIE-II' },
+    { title: 'Review of student performance & Progress Report - II', start_date: '2026-11-30', end_date: '2026-11-30', category: 'academic', remarks: 'CIE-II Performance' },
+    { title: 'Last date for withdrawal of courses', start_date: '2026-12-09', end_date: '2026-12-09', category: 'academic', remarks: 'Withdrawal deadline' },
+    { title: 'Improvement Test and Quiz (Improvement CIE)', start_date: '2026-12-10', end_date: '2026-12-13', category: 'exam', remarks: 'Improvement CIE' },
+    { title: 'Experiential Learning Evaluation (Final Phase-III)', start_date: '2026-12-14', end_date: '2026-12-15', category: 'academic', remarks: 'Exhibition Mode' },
+    { title: 'Faculty appraisal by students (Round-II)', start_date: '2026-12-14', end_date: '2026-12-15', category: 'academic', remarks: 'Round-II' },
+    { title: 'End of Odd Semester', start_date: '2026-12-21', end_date: '2026-12-21', category: 'academic', remarks: 'Odd Semester concludes' },
+    { title: 'Finalization of CIE Marks', start_date: '2026-12-22', end_date: '2026-12-22', category: 'academic', remarks: 'CIE Marks' },
+    { title: 'Submission of Final CIE to CoE', start_date: '2026-12-23', end_date: '2026-12-23', category: 'academic', remarks: 'Controller of Examination' },
+    { title: 'Last working day for Odd semester', start_date: '2026-12-24', end_date: '2026-12-24', category: 'bridge', remarks: 'Day before Christmas' },
+    { title: 'Christmas Day', start_date: '2026-12-25', end_date: '2026-12-25', category: 'holiday', remarks: 'General Public Holiday' },
+    { title: 'Issue of Hall Tickets', start_date: '2026-12-26', end_date: '2026-12-26', category: 'bridge', remarks: 'e-copy (Saturday after Christmas)' },
+    // SEE & 4th Semester (Dec 2026 - Feb 2027)
+    { title: "Semester End Examination (Practical's)", start_date: '2026-12-28', end_date: '2027-01-09', category: 'exam', remarks: "SEE Practical's" },
+    { title: 'New Year Day', start_date: '2027-01-01', end_date: '2027-01-01', category: 'holiday', remarks: 'General Public Holiday' },
+    { title: 'Semester End Examination (Theory)', start_date: '2027-01-11', end_date: '2027-01-25', category: 'exam', remarks: 'SEE Theory' },
+    { title: 'Makara Sankranti', start_date: '2027-01-14', end_date: '2027-01-14', category: 'holiday', remarks: 'General Public Holiday' },
+    { title: 'Republic Day', start_date: '2027-01-26', end_date: '2027-01-26', category: 'holiday', remarks: 'General Public Holiday' },
+    { title: 'Commencement of 4th Semester', start_date: '2027-02-01', end_date: '2027-02-01', category: 'academic', remarks: 'Tentatively' },
+    { title: 'Declaration of Provisional Results', start_date: '2027-02-05', end_date: '2027-02-06', category: 'academic', remarks: 'SEE Results' },
+    { title: 'Registration for Paper Viewing Process (PVP)', start_date: '2027-02-08', end_date: '2027-02-11', category: 'academic', remarks: 'PVP Registration' },
+];
+
+let calendarTableReady = false;
+const ensureCalendarTable = async () => {
+    if (calendarTableReady) return;
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS calendar_events (
+            id SERIAL PRIMARY KEY,
+            title TEXT NOT NULL,
+            start_date TEXT NOT NULL,
+            end_date TEXT NOT NULL,
+            category TEXT NOT NULL CHECK (category IN ('exam', 'holiday', 'bridge', 'academic')),
+            remarks TEXT DEFAULT '',
+            is_system INTEGER DEFAULT 1
+        )
+    `);
+    const cnt = await pool.query('SELECT COUNT(*) FROM calendar_events');
+    if (parseInt(cnt.rows[0].count, 10) === 0) {
+        for (const ev of SEEDED_CALENDAR_EVENTS) {
+            await pool.query(
+                'INSERT INTO calendar_events (title, start_date, end_date, category, remarks, is_system) VALUES ($1, $2, $3, $4, $5, 1)',
+                [ev.title, ev.start_date, ev.end_date, ev.category, ev.remarks]
+            );
+        }
+    }
+    calendarTableReady = true;
+};
+ensureCalendarTable().catch((err) => console.error('Failed to initialize calendar_events table:', err));
+
+const getISTDateString = (d = new Date()) => {
+    const istOffset = 5.5 * 60 * 60 * 1000;
+    const ist = new Date(d.getTime() + istOffset);
+    const yyyy = ist.getUTCFullYear();
+    const mm = String(ist.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(ist.getUTCDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+};
+
+const computeCalendarContextForDate = async (dateStr) => {
+    await ensureCalendarTable();
+    const target = dateStr || getISTDateString();
+    const dt = new Date(`${target}T12:00:00Z`);
+    const dow = dt.getUTCDay(); // 0 = Sunday, 6 = Saturday
+    const res = await pool.query(
+        'SELECT * FROM calendar_events WHERE start_date <= $1 AND end_date >= $1 ORDER BY start_date ASC, id ASC',
+        [target]
+    );
+    const activeEvents = res.rows;
+    const hasHolidayEvent = activeEvents.some(e => e.category === 'holiday');
+    const hasBridgeEvent = activeEvents.some(e => e.category === 'bridge');
+    const hasExamEvent = activeEvents.some(e => e.category === 'exam');
+
+    const is_holiday = (dow === 0 || hasHolidayEvent) ? 1 : 0;
+    const is_bridge_day = hasBridgeEvent ? 1 : 0;
+    const is_exam_week = hasExamEvent ? 1 : 0;
+
+    return {
+        date: target,
+        is_sunday: dow === 0,
+        is_holiday,
+        is_bridge_day,
+        is_exam_week,
+        activeEvents,
+    };
+};
+
+app.get('/api/calendar/events', async (req, res) => {
+    try {
+        await ensureCalendarTable();
+        const dateParam = req.query.date || getISTDateString();
+        const [allRes, context] = await Promise.all([
+            pool.query('SELECT * FROM calendar_events ORDER BY start_date ASC, id ASC'),
+            computeCalendarContextForDate(dateParam),
+        ]);
+        res.status(200).json({
+            events: allRes.rows,
+            context,
+        });
+    } catch (error) {
+        console.error('Error fetching calendar events:', error);
+        res.status(500).json({ error: 'Failed to fetch calendar events' });
+    }
+});
+
+app.post('/api/calendar/events', async (req, res) => {
+    try {
+        await ensureCalendarTable();
+        const { title, start_date, end_date, category, remarks } = req.body || {};
+        if (!title || !start_date) {
+            return res.status(400).json({ error: 'Title and start date are required' });
+        }
+        const cleanCat = ['exam', 'holiday', 'bridge', 'academic'].includes(category) ? category : 'academic';
+        const cleanEnd = end_date && end_date >= start_date ? end_date : start_date;
+        const result = await pool.query(
+            'INSERT INTO calendar_events (title, start_date, end_date, category, remarks, is_system) VALUES ($1, $2, $3, $4, $5, 0) RETURNING *',
+            [title.trim(), start_date, cleanEnd, cleanCat, (remarks || '').trim()]
+        );
+        res.status(200).json({ message: 'Event added', event: result.rows[0] });
+    } catch (error) {
+        console.error('Error adding calendar event:', error);
+        res.status(500).json({ error: 'Failed to add calendar event' });
+    }
+});
+
+app.delete('/api/calendar/events/:id', async (req, res) => {
+    try {
+        await ensureCalendarTable();
+        const id = parseInt(req.params.id, 10);
+        if (Number.isNaN(id)) return res.status(400).json({ error: 'Invalid event id' });
+        await pool.query('DELETE FROM calendar_events WHERE id = $1', [id]);
+        res.status(200).json({ message: 'Event removed' });
+    } catch (error) {
+        console.error('Error deleting calendar event:', error);
+        res.status(500).json({ error: 'Failed to delete calendar event' });
+    }
+});
+
+app.post('/api/calendar/sync_context', async (req, res) => {
+    try {
+        const targetDate = req.body?.date || getISTDateString();
+        const context = await computeCalendarContextForDate(targetDate);
+        let current = { ...defaultSettings };
+        try {
+            if (fs.existsSync(MANAGEMENT_SETTINGS_FILE)) {
+                current = { ...current, ...JSON.parse(fs.readFileSync(MANAGEMENT_SETTINGS_FILE, 'utf8')) };
+            }
+        } catch (e) {}
+
+        const updated = {
+            ...current,
+            is_holiday: context.is_holiday,
+            is_bridge_day: context.is_bridge_day,
+            is_exam_week: context.is_exam_week,
+        };
+        fs.writeFileSync(MANAGEMENT_SETTINGS_FILE, JSON.stringify(updated, null, 2));
+        res.status(200).json({
+            message: `Synced ML context from Academic Calendar (${targetDate})`,
+            settings: updated,
+            context,
+        });
+    } catch (error) {
+        console.error('Error syncing calendar context:', error);
+        res.status(500).json({ error: 'Failed to sync calendar context' });
+    }
+});
+
 app.post('/api/register', async (req, res) => {
     try {
         const { username, password, type } = req.body;
