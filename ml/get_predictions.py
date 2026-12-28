@@ -329,6 +329,8 @@ def get_forecast(target_date, df, model, feature_cols, lookups, settings=None):
     if settings:
         if settings.get('weather'):
             weather = settings['weather']
+        if settings.get('season'):
+            season = settings['season']
         if settings.get('temperature_celsius') is not None:
             temp = float(settings['temperature_celsius'])
 

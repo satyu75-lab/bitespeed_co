@@ -1,8 +1,8 @@
 {
   "is_holiday": 0,
   "is_bridge_day": 0,
-  "season": "summer",
-  "temperature_celsius": 31.5,
-  "weather": "sunny",
+  "season": "winter",
+  "temperature_celsius": 21.0,
+  "weather": "rainy",
   "is_exam_week": 0
 }
