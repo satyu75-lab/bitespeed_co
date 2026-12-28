@@ -730,12 +730,6 @@ const DemandView = ({ demand, loading, onRefresh, todayOrders, error }) => {
             </div>
           ) : (
             <>
-              <section className="grid gap-4 sm:grid-cols-3">
-                <Metric label="Predicted Today (Units)" value={kitchenStats.predictedQty} tone="revenue" />
-                <Metric label="Ordered Today (Units)" value={kitchenStats.actualQty} tone="cost" />
-                <Metric label="Active Kitchen Tickets" value={kitchenStats.activeTickets} tone="profit" />
-              </section>
-
               <div className="grid gap-4">
                 <ForecastSection title="Today's Performance" items={today} mode="today" />
                 <TomorrowForecastSection items={tomorrow} />
