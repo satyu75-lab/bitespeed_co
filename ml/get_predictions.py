@@ -334,6 +334,17 @@ def get_forecast(target_date, df, model, feature_cols, lookups, settings=None):
         if settings.get('temperature_celsius') is not None:
             temp = float(settings['temperature_celsius'])
 
+    if settings and settings.get('auto_weather_enabled') and df is not None and 'date_obj' in df.columns:
+        target_norm = pd.Timestamp(target_date).normalize()
+        day_rows = df[df['date_obj'] == target_norm]
+        if not day_rows.empty:
+            if 'temperature_celsius' in day_rows.columns:
+                temp = float(day_rows['temperature_celsius'].mean())
+            if 'weather' in day_rows.columns and len(day_rows['weather'].mode()) > 0:
+                weather = str(day_rows['weather'].mode().iloc[0])
+            if 'season' in day_rows.columns and len(day_rows['season'].mode()) > 0:
+                season = str(day_rows['season'].mode().iloc[0])
+
     items = df['item'].unique()
     time_slots = sorted(df['time_slot'].unique())
 
