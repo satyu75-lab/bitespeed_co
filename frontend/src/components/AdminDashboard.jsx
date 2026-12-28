@@ -195,7 +195,7 @@ const Header = ({ activeTab, setActiveTab, onLogout }) => (
         <div className="brand-mark"><Shield size={22} /></div>
         <div>
           <h1 className="brand-title">Admin Console</h1>
-          <p className="brand-subtitle">Users, demand, and clean data</p>
+          <p className="brand-subtitle">Users, financials &amp; demand intelligence</p>
         </div>
       </div>
       <div className="topbar-actions">

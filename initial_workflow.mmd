@@ -1,0 +1,22 @@
+flowchart TD
+    Start["Initial Workflow Concept (Version 1)"] --> U1
+    Start --> M1
+
+    subgraph UserFlow["User (Student / Customer)"]
+        U1["Open App & Sign In"] --> U2["Browse Daily Menu"]
+        U2 --> U3{"Choose Mode"}
+        U3 -->|"Dine In"| U4["Immediate Order"]
+        U3 -->|"Prebook"| U5["Pick Time Slot (Save 5%)"]
+        U4 --> U6["Confirm Booking"]
+        U5 --> U6
+    end
+
+    subgraph ManagementFlow["Canteen Management"]
+        M1["Open Kitchen Dashboard"] --> M2["Receive Orders & Prebooks"]
+        M2 --> M3["Check Basic Daily Demand"]
+        M3 --> M4["Cook & Prepare Batches"]
+        M4 --> M5["Mark Order Ready"]
+    end
+
+    U6 --> End["Ready Alert Sent & User Collects Meal"]
+    M5 --> End

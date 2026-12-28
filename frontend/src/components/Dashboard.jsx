@@ -6,11 +6,8 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { getDemand, getTodayOrders, updateOrderStatus, getDemandByDate, getIngredientsForecast, subscribeToModelUpdates, retrainModel, getModelStatus } from '../services/api';
 import EnvironmentSettings from './EnvironmentSettings';
 import FeedbackTab from './FeedbackTab';
-import { PRICES, COSTS } from '../data/items';
 
 const IconImgComponent = ({ size, className }) => <img src={iconImg} alt="" className={`object-contain ${className || ''}`} style={{ width: size, height: size }} />;
-
-const money = (value) => `Rs. ${value}`;
 
 const buildChartData = (items) => {
   const hourMap = {};
@@ -285,7 +282,7 @@ const Header = ({ activeTab, setActiveTab, onLogout }) => (
         <div className="flex items-center justify-center bg-white rounded-full p-1.5 shadow-sm w-12 h-12"><img src={iconImg} alt="Logo" className="w-full h-full object-contain" /></div>
         <div>
           <h1 className="brand-title">Management</h1>
-          <p className="brand-subtitle">Culinary control center</p>
+          <p className="brand-subtitle">Kitchen operations, prep &amp; inventory</p>
         </div>
       </div>
       <div className="topbar-actions">
@@ -560,22 +557,12 @@ const DemandView = ({ demand, loading, onRefresh, todayOrders, error }) => {
     });
   }, [demand]);
   
-  const financials = useMemo(() => {
-    let rev = 0;
-    let cost = 0;
-    (todayOrders || []).forEach(order => {
-        const itemLower = order.item.toLowerCase();
-        const price = PRICES[itemLower] || 0;
-        const itemCost = COSTS[itemLower] || 0;
-        rev += price * order.quantity;
-        cost += itemCost * order.quantity;
-    });
-    return {
-      totalRevenue: rev,
-      totalCost: cost,
-      netProfit: rev - cost
-    };
-  }, [todayOrders]);
+  const kitchenStats = useMemo(() => {
+    const predictedQty = (demand?.today || []).reduce((acc, item) => acc + (item.predicted || 0), 0);
+    const actualQty = (todayOrders || []).reduce((acc, order) => acc + (Number(order.quantity) || 0), 0);
+    const activeTickets = (todayOrders || []).filter((o) => (o.status || 'pending') !== 'delivered').length;
+    return { predictedQty, actualQty, activeTickets };
+  }, [demand, todayOrders]);
 
   const today = useMemo(() => {
     const rawToday = demand?.today || [];
@@ -596,8 +583,6 @@ const DemandView = ({ demand, loading, onRefresh, todayOrders, error }) => {
     return rawToday.map(item => {
        const key = item.item.toLowerCase();
        const actual = actuals[key] || 0;
-       const rev = actual * (PRICES[key] || 0);
-       const cost = actual * (COSTS[key] || 0);
        
        const newHourly = [];
        for (let h = 8; h <= 18; h++) {
@@ -614,7 +599,6 @@ const DemandView = ({ demand, loading, onRefresh, todayOrders, error }) => {
        return {
           ...item,
           actual: actual,
-          profit: rev - cost,
           hourly: newHourly
        };
     });
@@ -640,9 +624,9 @@ const DemandView = ({ demand, loading, onRefresh, todayOrders, error }) => {
         <section className="ops-hero p-5 sm:p-7">
           <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
-              <p className="eyebrow mb-2">Management cockpit</p>
-              <h2 className="section-title">Demand Analytics</h2>
-              <p className="section-copy">Live forecast, actuals, variance, and profit signals for kitchen planning.</p>
+              <p className="eyebrow mb-2">Kitchen Operations</p>
+              <h2 className="section-title">Demand &amp; Prep Forecast</h2>
+              <p className="section-copy">Live item quantities and hourly prep targets for the kitchen.</p>
             </div>
             <div className="flex gap-2">
               <button className="cn-button cn-button-secondary" onClick={onRefresh} type="button">
@@ -740,9 +724,9 @@ const DemandView = ({ demand, loading, onRefresh, todayOrders, error }) => {
           ) : (
             <>
               <section className="grid gap-4 sm:grid-cols-3">
-                <Metric label="Revenue" value={money(financials.totalRevenue || 0)} tone="revenue" />
-                <Metric label="Cost" value={money(financials.totalCost || 0)} tone="cost" />
-                <Metric label="Net Profit" value={money(financials.netProfit || 0)} tone="profit" />
+                <Metric label="Predicted Today (Units)" value={kitchenStats.predictedQty} tone="revenue" />
+                <Metric label="Ordered Today (Units)" value={kitchenStats.actualQty} tone="cost" />
+                <Metric label="Active Kitchen Tickets" value={kitchenStats.activeTickets} tone="profit" />
               </section>
 
               <div className="grid gap-4">
@@ -802,7 +786,6 @@ const ForecastSection = ({ title, items, mode }) => {
                     <span className={`text-xs font-black uppercase tracking-wider ${diff > 0 ? 'text-emerald-500' : diff < 0 ? 'text-red-500' : 'text-blue-500'}`}>
                       {diff > 0 ? `${diff} demand ▲` : diff < 0 ? `${Math.abs(diff)} short ▼` : 'spot on ✅'}
                     </span>
-                    <span className="cn-chip cn-chip-warm ml-2">{money(item.profit || 0)} profit</span>
                   </div>
                 )}
                 {expandedItem === item.item && item.hourly && item.hourly.length > 0 && (
