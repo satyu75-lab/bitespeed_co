@@ -334,7 +334,7 @@ def get_forecast(target_date, df, model, feature_cols, lookups, settings=None):
         if settings.get('temperature_celsius') is not None:
             temp = float(settings['temperature_celsius'])
 
-    if df is not None and 'date_obj' in df.columns:
+    if not (settings and settings.get('manual_weather_override')) and df is not None and 'date_obj' in df.columns:
         target_norm = pd.Timestamp(target_date).normalize()
         day_rows = df[df['date_obj'] == target_norm]
         if not day_rows.empty:

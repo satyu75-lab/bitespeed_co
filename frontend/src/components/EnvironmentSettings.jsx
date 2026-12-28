@@ -59,6 +59,7 @@ const EnvironmentSettings = () => {
       ...(baseSettings || settings),
       ...live,
       auto_weather_enabled: true,
+      manual_weather_override: false,
       location_lat: lat,
       location_lon: lon,
     };
@@ -146,7 +147,7 @@ const EnvironmentSettings = () => {
   };
 
   const handleDisableLocation = async () => {
-    const updated = { ...settings, auto_weather_enabled: false };
+    const updated = { ...settings, auto_weather_enabled: false, manual_weather_override: true };
     setSettings(updated);
     try {
       await updateAdminSettings(updated);
@@ -192,11 +193,13 @@ const EnvironmentSettings = () => {
       if (settings.auto_weather_enabled && settings.location_lat != null && settings.location_lon != null) {
         try {
           const live = await fetchLiveWeatherForCoords(settings.location_lat, settings.location_lon);
-          payload = { ...payload, ...live };
+          payload = { ...payload, ...live, manual_weather_override: false };
           setSettings(payload);
         } catch {
           // Fall back to current form values if weather API is unreachable
         }
+      } else if (!settings.auto_weather_enabled) {
+        payload = { ...payload, manual_weather_override: true };
       }
       await updateAdminSettings(payload);
       setMessage(
